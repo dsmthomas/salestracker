@@ -6,7 +6,7 @@ import pandas as pd
 st.set_page_config(page_title="Sales Tracker", layout="wide")
 
 # 2. Connect to Google Sheets
-url = "YOUR_GOOGLE_SHEET_URL_HERE"
+url = "https://docs.google.com/spreadsheets/d/1464WHFuNyXf2ATNIPyZn_ErHn0r5F0maPd3GIkkXN0g/edit?usp=sharing"
 conn = st.connection("gsheets", type=GSheetsConnection)
 df = conn.read(spreadsheet=url)
 
@@ -29,4 +29,5 @@ with st.expander("➕ Record Sale / Non-Sale", expanded=True):
         submitted = st.form_submit_button("Record")
         if submitted:
             st.success(f"Sale recorded for {advisor}!")
+
             # Logic to update Google Sheet goes here
